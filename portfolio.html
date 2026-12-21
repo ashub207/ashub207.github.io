@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF21A">
+<link rel="icon" href="data:,">
+<title>Ashish Baratam — Power Automation Developer & Data Analyst</title>
+<meta name="description" content="Portfolio of Ashish Baratam, Power Automation Developer and Data Analyst specialising in Power Platform, ETL, BigQuery and Looker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lemon:#FFF21A;
+  --charcoal:#171717;
+  --lav:#A66BFF;
+  --lav-deep:#5B21B6;
+  --lav-soft:#E9DEFF;
+  --paper:#FFFEF4;
+  --ink:var(--charcoal);
+  --muted:#3F3D33;
+  --faint:#5C594C;
+  --line:rgba(23,23,23,.22);
+  --display:"Archivo",system-ui,sans-serif;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lemon);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:40px}
+::selection{background:var(--charcoal);color:var(--lemon)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lav-deep);outline-offset:3px;border-radius:4px}
+
+/* flat lemon field, a breath of lavender in the corner — as in the reference */
+.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(760px 480px at 102% -8%,rgba(166,107,255,.28),transparent 62%),
+  radial-gradient(520px 380px at -14% 46%,rgba(166,107,255,.14),transparent 60%),
+  var(--lemon)}
+
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+/* nav — small uppercase links on lemon, hairline rule */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,242,26,.9);border-bottom:2px solid var(--charcoal)}
+.nav-in{display:flex;align-items:center;gap:18px;height:66px}
+.brand{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;text-decoration:none;font-size:1.05rem;white-space:nowrap}
+.brand span{color:var(--lav-deep)}
+.nav-links{display:flex;gap:2px;margin-left:auto;align-items:center;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{text-decoration:none;color:var(--charcoal);font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;white-space:nowrap;text-underline-offset:6px}
+.nav-links a:hover{text-decoration:underline;text-decoration-color:var(--lav);text-decoration-thickness:3px}
+.nav-cta{margin-left:10px;background:var(--charcoal);color:var(--lemon)!important;border:2px solid var(--charcoal);border-radius:999px;padding:9px 18px!important}
+.nav-cta:hover{background:var(--lav);color:var(--charcoal)!important;text-decoration:none!important}
+@media(max-width:820px){.nav-links a:not(.nav-cta){display:none}}
+
+/* hero — oversized charcoal name, outlined surname, purple-highlighted role */
+.hero{padding:76px 0 56px}
+.status{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--charcoal);background:var(--paper);color:var(--charcoal);border-radius:999px;padding:8px 16px;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:4px 4px 0 var(--charcoal)}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--lav);border:1.5px solid var(--charcoal);flex:none;animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(166,107,255,0)}100%{box-shadow:0 0 0 0 rgba(166,107,255,0)}}
+h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(3.3rem,11.5vw,7.6rem);line-height:.92;letter-spacing:-.025em;margin:36px 0 0;color:var(--charcoal)}
+h1 .name-solid{display:block}
+h1 .name-outline{display:block;color:transparent;-webkit-text-stroke:3px var(--charcoal)}
+@media(max-width:560px){h1 .name-outline{-webkit-text-stroke-width:2px}}
+h1 .thin{display:block;text-transform:none;font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:clamp(1.08rem,2.6vw,1.45rem);letter-spacing:0;line-height:1.4;margin-top:26px;max-width:30em;color:var(--charcoal)}
+h1 .thin b{color:var(--lav-deep);font-weight:800;background:linear-gradient(transparent 60%,rgba(166,107,255,.55) 60%);text-decoration:underline;text-decoration-color:var(--lav);text-decoration-thickness:4px;text-underline-offset:5px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lede{color:var(--muted);font-size:1.1rem;font-weight:600;max-width:42em;margin:26px 0 0}
+.lede b{color:var(--charcoal)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:.95rem;letter-spacing:.01em;padding:13px 24px;border-radius:999px;border:2px solid var(--charcoal);color:var(--charcoal);background:var(--paper);box-shadow:5px 5px 0 var(--charcoal);transition:transform .15s,box-shadow .15s,background .15s,color .15s;min-height:48px}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--charcoal);background:var(--lav-soft)}
+.btn.primary{background:var(--charcoal);color:var(--lemon);box-shadow:5px 5px 0 var(--lav)}
+.btn.primary:hover{background:var(--lav);color:var(--charcoal);box-shadow:7px 7px 0 var(--charcoal)}
+.btn svg{width:18px;height:18px;flex:none}
+.hero-meta{margin-top:32px;color:var(--charcoal);font-size:.92rem;font-weight:700;display:flex;flex-wrap:wrap;gap:8px 24px}
+.hero-meta span{display:inline-flex;gap:7px;align-items:center}
+.hero-meta svg{width:15px;height:15px;color:var(--lav-deep)}
+
+/* stats — charcoal band, lemon numerals */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--charcoal);border:2px solid var(--charcoal);border-radius:var(--radius);box-shadow:8px 8px 0 var(--lav);margin:14px 0 8px;overflow:hidden}
+.stat{padding:28px 22px;border-left:1px solid rgba(255,242,26,.22)}
+.stat:first-child{border-left:0}
+.stat b{font-family:var(--display);font-size:2.15rem;font-weight:900;letter-spacing:-.02em;display:block;line-height:1.05;color:var(--lemon)}
+.stat b em{font-style:normal;color:var(--lav)}
+.stat span{color:#EDE9D8;font-size:.85rem;font-weight:600;line-height:1.4;display:block;margin-top:7px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}.stat:nth-child(4){border-left:0}.stat:nth-child(n+4){border-top:1px solid rgba(255,242,26,.22)}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:22px 16px}.stat:nth-child(odd){border-left:0}.stat:nth-child(n+3){border-top:1px solid rgba(255,242,26,.22)}.stat:last-child{grid-column:span 2}}
+
+/* sections */
+section{padding:80px 0 8px;scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:36px;padding-bottom:20px;border-bottom:2px solid var(--charcoal);flex-wrap:wrap}
+.sec-head .no{font-family:var(--display);font-weight:900;font-size:.95rem;background:var(--lav);color:var(--charcoal);border:2px solid var(--charcoal);border-radius:999px;padding:4px 14px;box-shadow:3px 3px 0 var(--charcoal)}
+h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,4.8vw,2.9rem);letter-spacing:-.02em;margin:0;line-height:1.02}
+.sec-head p{color:var(--muted);font-weight:600;margin:4px 0 0;flex-basis:100%;max-width:44em}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:2px solid var(--charcoal);border-radius:var(--radius);padding:32px;box-shadow:7px 7px 0 var(--charcoal)}
+.card p{margin:0 0 16px;color:var(--muted);font-size:1.02rem;font-weight:500}
+.card p:last-child{margin-bottom:0}
+.card p b,.card p strong{color:var(--charcoal)}
+.focus{background:var(--charcoal);box-shadow:7px 7px 0 var(--lav)}
+.focus h3{margin:0 0 18px;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;color:var(--lemon)}
+.focus ul{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.focus li{display:flex;gap:11px;color:#EDE9D8;font-size:.96rem;line-height:1.5}
+.focus li svg{width:18px;height:18px;color:var(--lav);flex:none;margin-top:3px}
+.focus li b{color:#fff}
+
+/* timeline */
+.timeline{position:relative;margin-left:8px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--charcoal)}
+.job{position:relative;padding:0 0 38px}
+.job:last-child{padding-bottom:6px}
+.job::before{content:"";position:absolute;left:-36px;top:6px;width:15px;height:15px;border-radius:50%;border:2.5px solid var(--charcoal);background:var(--lav)}
+.job .when{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--charcoal);background:var(--paper);border:1.5px solid var(--charcoal);border-radius:999px;padding:2px 12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.job h3{font-family:var(--display);font-size:1.5rem;font-weight:800;margin:12px 0 3px;letter-spacing:-.01em;line-height:1.15}
+.job .org{color:var(--charcoal);font-weight:800;font-size:.95rem}
+.job .org span{color:var(--faint);font-weight:700}
+.job>p{color:var(--muted);font-weight:500;margin:11px 0 0;max-width:46em}
+.job>p b{color:var(--charcoal)}
+.sub{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:52em}
+.sub li{background:var(--paper);border:2px solid var(--charcoal);border-radius:12px;padding:14px 17px;color:var(--muted);font-size:.94rem;font-weight:500;line-height:1.55;box-shadow:4px 4px 0 rgba(23,23,23,.85)}
+.sub li b{color:var(--charcoal)}
+.sub .d{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--lav-deep);font-weight:600;letter-spacing:.04em;display:block;margin-bottom:3px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.tag{font-size:.76rem;font-weight:800;letter-spacing:.03em;color:var(--lav-deep);background:var(--lav-soft);border:1.5px solid var(--charcoal);padding:4px 11px;border-radius:999px}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{border:2px solid var(--charcoal);background:var(--paper);color:var(--charcoal);font-weight:800;font-size:.9rem;padding:9px 18px;border-radius:999px;min-height:40px;box-shadow:3px 3px 0 var(--charcoal);transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.chip:hover{background:var(--lav-soft);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--charcoal)}
+.chip[aria-pressed="true"]{background:var(--charcoal);color:var(--lemon)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.projects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.projects{grid-template-columns:1fr}}
+.proj{background:var(--paper);border:2px solid var(--charcoal);border-radius:var(--radius);padding:27px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--charcoal);transition:transform .18s,box-shadow .18s}
+.proj:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--lav)}
+.proj.hide{display:none}
+.proj .icon{width:48px;height:48px;border-radius:50%;background:var(--lav);border:2px solid var(--charcoal);display:grid;place-items:center;color:var(--charcoal);margin-bottom:19px}
+.proj .icon svg{width:21px;height:21px}
+.proj h3{font-family:var(--display);font-size:1.28rem;font-weight:800;margin:0 0 9px;letter-spacing:-.01em;line-height:1.2}
+.proj p{color:var(--muted);font-weight:500;font-size:.94rem;margin:0;flex:1}
+.proj .tags{margin-top:18px}
+.proj a.gh{margin-top:19px;display:inline-flex;align-items:center;gap:8px;color:var(--lav-deep);font-weight:800;text-decoration:underline;text-decoration-color:var(--lav);text-decoration-thickness:3px;text-underline-offset:5px;font-size:.92rem;padding:6px 0;min-height:36px}
+.proj a.gh:hover{color:var(--charcoal)}
+.proj a.gh svg{width:16px;height:16px;transition:transform .15s}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.proj .new{font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--charcoal);color:var(--lemon);border:2px solid var(--charcoal);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.proj .links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:19px}
+.proj .links a.gh{margin-top:0}
+.proj a.gh:hover svg{transform:translate(2px,-2px)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:760px){.skills{grid-template-columns:1fr}}
+.skill-group{background:var(--paper);border:2px solid var(--charcoal);border-radius:var(--radius);padding:27px;box-shadow:6px 6px 0 var(--charcoal)}
+.skill-group h3{margin:0 0 16px;font-family:var(--display);font-size:1.18rem;font-weight:800;text-transform:uppercase;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.skill-group h3 svg{width:19px;height:19px;color:var(--lav-deep)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1.5px solid var(--charcoal);border-radius:999px;padding:7px 15px;font-size:.9rem;font-weight:700;color:var(--charcoal);background:#FFF9B8;transition:background .15s}
+.pill:hover{background:var(--lav-soft)}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.certs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.certs{grid-template-columns:1fr}}
+.cert{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--charcoal);border-radius:14px;padding:18px;box-shadow:4px 4px 0 var(--charcoal);transition:transform .15s,box-shadow .15s}
+.cert:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--lav)}
+.cert svg{width:22px;height:22px;color:var(--lav-deep);flex:none;margin-top:2px}
+.cert b{display:block;font-size:.96rem;line-height:1.35}
+.cert span{color:var(--faint);font-size:.84rem;font-weight:700}
+
+/* education + publication */
+.edu-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+@media(max-width:820px){.edu-grid{grid-template-columns:1fr}}
+.edu{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.edu li{padding:17px 0;border-top:1.5px solid var(--line)}
+.edu li:first-child{padding-top:2px;border-top:0}
+.edu li:last-child{padding-bottom:2px}
+.edu b{font-family:var(--display);font-size:1.12rem;font-weight:800;display:block;letter-spacing:-.01em}
+.edu span{color:var(--muted);font-weight:600;font-size:.93rem}
+.edu .y{font-family:"JetBrains Mono",monospace;color:var(--lav-deep);font-size:.78rem;font-weight:600;letter-spacing:.05em}
+.pub{background:var(--lav);box-shadow:7px 7px 0 var(--charcoal)}
+.pub h3{margin:0 0 10px;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.3;letter-spacing:-.01em;color:var(--charcoal)}
+.pub p{color:#2A154D;font-weight:600;margin:0;font-size:.95rem}
+.pub .y{font-family:"JetBrains Mono",monospace;color:var(--charcoal);font-size:.78rem;font-weight:600;letter-spacing:.05em;display:block;margin-bottom:11px}
+
+/* contact — charcoal finale on the lemon field */
+.contact{margin:88px 0 0;border:2px solid var(--charcoal);border-radius:22px;padding:64px 34px;text-align:center;background:radial-gradient(560px 300px at 50% -40%,rgba(166,107,255,.45),transparent 65%),var(--charcoal);box-shadow:10px 10px 0 var(--lav);color:#fff}
+.contact h2{font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.05;color:var(--lemon)}
+.contact p{color:#EDE9D8;font-weight:600;max-width:36em;margin:18px auto 0}
+.contact .hero-ctas{justify-content:center}
+.contact .btn{background:transparent;color:#fff;border-color:#fff;box-shadow:5px 5px 0 rgba(255,255,255,.35)}
+.contact .btn:hover{background:var(--lav);color:var(--charcoal);border-color:var(--charcoal);box-shadow:7px 7px 0 rgba(255,255,255,.35)}
+.contact .btn.primary{background:var(--lemon);color:var(--charcoal);border-color:var(--charcoal);box-shadow:5px 5px 0 var(--lav)}
+.contact .btn.primary:hover{background:var(--lav);box-shadow:7px 7px 0 var(--lemon)}
+footer{margin-top:48px;border-top:2px solid var(--charcoal);padding:30px 0 46px;color:var(--charcoal);font-size:.88rem;font-weight:700;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--charcoal);text-decoration:none;font-weight:800;padding:6px 0;display:inline-block}
+footer a:hover{color:var(--lav-deep);text-decoration:underline;text-decoration-color:var(--lav);text-decoration-thickness:3px;text-underline-offset:4px}
+
+/* sections are always visible; no scroll-gated reveal */
+.reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .status i{animation:none}
+  .btn:hover,.chip:hover,.proj:hover,.cert:hover,.proj a.gh:hover svg{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<nav aria-label="Portfolio sections">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Ashish Baratam<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <span class="status"><i aria-hidden="true"></i>Open to work — Hyderabad &amp; beyond · On-site / Hybrid / Remote</span>
+  <h1><span class="name-solid">Ashish</span><span class="name-outline">Baratam</span>
+    <span class="thin"><b>Power Automation Developer</b> &amp; <b>Data Analyst</b> turning raw data into decisions.</span>
+  </h1>
+  <p class="lede">I build <b>dashboards, ETL workflows and Power Platform solutions</b> — Power Apps, Power Automate, Power BI, BigQuery and Looker — and run <b>Atlassian Jira Service Management</b> automation that makes business processes more accurate and less manual.</p>
+  <div class="hero-ctas">
+    <a class="btn primary" href="mailto:ashishb4721@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/ashishb207/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      LinkedIn</a>
+    <a class="btn" href="https://github.com/ashub207" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11a9 9 0 0 1-9 7"/></svg>
+      GitHub</a>
+  </div>
+  <div class="hero-meta">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Srikakulam, Andhra Pradesh, India</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg>B.Tech, Electrical &amp; Electronics Engineering</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>Google Cloud certified — BigQuery &amp; Looker</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats reveal" aria-label="Highlights">
+    <div class="stat"><b>678</b><span>GMAT Focus Edition score</span></div>
+    <div class="stat"><b>63</b><span>Certifications earned</span></div>
+    <div class="stat"><b>14</b><span>Projects &amp; builds shipped</span></div>
+    <div class="stat"><b><em>+25%</em></b><span>Data accuracy at Williams Lea</span></div>
+    <div class="stat"><b><em>+50%</em></b><span>Leave-request efficiency at NSIC</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="no">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div class="card">
+        <p>I'm a <b>Data Analyst and Automation Developer</b> who builds dashboards, ETL workflows and Power Platform solutions that turn raw data into business decisions.</p>
+        <p>As an Automation Developer Intern at <b>Williams Lea India</b> (Jan–May 2026), I designed Power Apps and automation solutions that improved data accuracy by <b>25%</b>, working across the full Power Platform lifecycle — analysis, design, development, deployment and production support. I also bring end-to-end <b>Atlassian Jira Service Management</b> experience: setting up service projects from scratch, admin-level configuration and permissions, workflow automation, and RPA principles applied at enterprise level.</p>
+        <p>My project work spans banking and loan risk analysis, CRM sales pipelines, HR attrition and a real-time solar monitoring system — and, most recently, shipped tools on GitHub including the <b>Quick QR complaint system</b>, <b>RAMP attendance tracker</b>, <b>Crash Guard Emergency</b> and an interactive <b>Annapurna Base Camp 3D map</b> — always with the same goal: making processes more accurate and less manual. I prioritise and multitask well under pressure, and I'm equally comfortable working independently or alongside project leads and subject-matter experts.</p>
+        <p>I hold a <b>B.Tech in Electrical and Electronics Engineering</b> from GMR Institute of Technology, along with Google Cloud certifications in BigQuery, Looker and data analytics. I'm comfortable working independently or alongside project leads and subject-matter experts, and I'm passionate about self-improvement.</p>
+      </div>
+      <div class="card focus">
+        <h3>What I do best</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg><span><b>Power Platform automation</b> — Power Apps &amp; Power Automate solutions that replace manual work</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg><span><b>Dashboards &amp; BI</b> — Power BI, Tableau and Looker reporting people actually use</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span><b>ETL &amp; data modelling</b> — clean, reliable pipelines in SQL, BigQuery and Dataflow</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span><b>Analysis with a point</b> — risk, retention and sales insights tied to decisions</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><b>Jira Service Management</b> — service projects, admin configuration, CAB approvals and workflow automation</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="sec-head"><span class="no">02</span><h2>Experience</h2></div>
+    <div class="timeline">
+
+      <article class="job">
+        <span class="when">3 Jan 2026 — 18 May 2026</span>
+        <h3>Automation Developer Intern</h3>
+        <div class="org">Williams Lea India Pvt. Ltd.</div>
+        <p>Designed <b>Power Apps and automation solutions</b> that improved data accuracy by <b>25%</b>, cutting manual handling out of everyday business processes — full lifecycle, from analysis and design through deployment and production support.</p>
+        <ul class="sub">
+          <li><b>Power Apps</b> — delivered and tested <b>2+ custom mobile applications</b> and managed live environments, covering front-end UI design, backend flows, data storage and unit testing.</li>
+          <li><b>Power Automate</b> — flows with API calls integrating <b>Dataverse, SharePoint and Data Service entities</b>, plus integration with Jira Service Management.</li>
+          <li><b>Jira Service Management</b> — service projects (including finance and Scrum) from initial setup to production, admin-level configuration and permissions, bulk ticket transitions, and backend user-license monitoring so daily user activity was never affected.</li>
+          <li><b>Governance &amp; support</b> — weekly Jira review meetings with project leads and SMEs, CAB approvals for production deployments after successful UAT demos, monitoring, troubleshooting and bug fixes for high availability.</li>
+        </ul>
+        <div class="tags"><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">Dataverse</span><span class="tag">SharePoint</span><span class="tag">Jira Service Management</span><span class="tag">RPA</span></div>
+      </article>
+
+      <article class="job">
+        <span class="when">Nov 2024 — Nov 2025</span>
+        <h3>Student Intern</h3>
+        <div class="org">Google <span>· Mumbai · Hybrid</span></div>
+        <p>Worked in <b>Google Cloud Data Analytics</b> with BigQuery and Looker, building on LookML to model and explore data for reporting.</p>
+        <div class="tags"><span class="tag">BigQuery</span><span class="tag">Looker</span><span class="tag">LookML</span><span class="tag">Google Cloud</span></div>
+      </article>
+
+      <article class="job">
+        <span class="when">Jun 2024 — Aug 2025</span>
+        <h3>Data Analyst Intern</h3>
+        <div class="org">ExcelR <span>· Hyderabad / Remote · Hybrid</span></div>
+        <p>A run of project-based internships across banking, CRM, HR and e-commerce analytics — data analysis, visualisation and stakeholder reporting end to end.</p>
+        <ul class="sub">
+          <li><span class="d">Jul 2024 — Aug 2025 · Hyderabad, hybrid</span><b>Salesforce CRM project</b> — data analysis and visualisation of CRM sales pipelines.</li>
+          <li><span class="d">Oct 2024 — Jul 2025 · Remote</span><b>Bank Analytics</b> — customer segmentation and loan risk insights.</li>
+          <li><span class="d">Sep 2024 — Jun 2025 · Hyderabad, hybrid</span><b>HR attrition &amp; retention</b> — employee retention analysis in Power BI.</li>
+          <li><span class="d">Jun 2024 — Mar 2025 · Remote</span><b>Salesforce CRM sales pipeline analytics</b> — Tableau and Power BI dashboards.</li>
+          <li><span class="d">Aug 2024 — Feb 2025 · Remote · with AI Variant</span><b>Olist e-commerce</b> — cleaning large datasets, EDA, sales trends and customer behaviour in MySQL and Power BI.</li>
+          <li><span class="d">Sep 2024 — Dec 2024 · Bangalore, remote</span><b>Adventure Works Cycles</b> — interactive Power BI and Tableau dashboards.</li>
+        </ul>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">MySQL</span><span class="tag">Salesforce CRM</span><span class="tag">EDA</span></div>
+      </article>
+
+      <article class="job">
+        <span class="when">Jun 2023 — Oct 2023</span>
+        <h3>Intern</h3>
+        <div class="org">NSIC Technical Services Centre <span>· Hyderabad · On-site</span></div>
+        <p>Built features that enhanced <b>leave-request efficiency by 50%</b>, alongside work in VLSI.</p>
+        <div class="tags"><span class="tag">Process improvement</span><span class="tag">VLSI</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="sec-head"><span class="no">03</span><h2>Projects</h2>
+      <p>Fourteen builds across automation, banking, cloud, HR, CRM, e-commerce, engineering and web tools — the five newest shipped in December 2026. Filter by focus, try the live demos, or open the code on GitHub.</p></div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip" data-filter="all" aria-pressed="true">All projects</button>
+      <button class="chip" data-filter="automation" aria-pressed="false">Automation</button>
+      <button class="chip" data-filter="bi" aria-pressed="false">Dashboards &amp; BI</button>
+      <button class="chip" data-filter="cloud" aria-pressed="false">Cloud</button>
+      <button class="chip" data-filter="crm" aria-pressed="false">CRM &amp; sales</button>
+      <button class="chip" data-filter="eng" aria-pressed="false">Engineering</button>
+      <button class="chip" data-filter="web" aria-pressed="false">Web apps &amp; tools</button>
+    </div>
+    <div class="projects" id="projectGrid">
+
+      <article class="proj" data-cat="automation web">
+        <div class="proj-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div><span class="new">New · Dec 2026</span></div>
+        <h3>Quick QR Complaint System</h3>
+        <p>QR-based complaint system built on the Power Platform: a Power Apps canvas app captures complaints into a SharePoint list, and a Power Automate flow auto-assigns priority and team and emails the assigned team. Includes a live web demo and build guide.</p>
+        <div class="tags"><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">SharePoint</span><span class="tag">QR</span></div>
+        <div class="links">
+          <a class="gh" href="https://ashub207.github.io/quick-qr-complaint-system/" target="_blank" rel="noopener">Live demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="gh" href="https://github.com/ashub207/quick-qr-complaint-system" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="automation">
+        <div class="proj-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div><span class="new">New · Dec 2026</span></div>
+        <h3>RAMP Attendance Tracker</h3>
+        <p>Resource Application Management People (RAMP) — attendance tracking for teams of up to 200 members. A Power Apps front end writes to a SharePoint list, and a Power Automate flow sends a daily attendance report at 6:00 PM IST.</p>
+        <div class="tags"><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">SharePoint</span><span class="tag">Attendance</span></div>
+        <div class="links">
+          <a class="gh" href="https://github.com/ashub207/ramp-attendance" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="web eng">
+        <div class="proj-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="M12 8v4M12 16h.01"/></svg></div><span class="new">New · Dec 2026</span></div>
+        <h3>Crash Guard Emergency</h3>
+        <p>Phone web app that watches the gyroscope and accelerometer for a great-impact crash, sounds an alarm with a countdown, and redirects to an emergency call to 108 with GPS location if it isn't cancelled. Detection auto-tunes for walking, bike, scooter or car, with a Power Automate + SharePoint alert backend.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Device sensors</span><span class="tag">GPS</span><span class="tag">Power Automate</span></div>
+        <div class="links">
+          <a class="gh" href="https://ashub207.github.io/crash-guard-emergency/" target="_blank" rel="noopener">Live demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="gh" href="https://github.com/ashub207/crash-guard-emergency" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="web">
+        <div class="proj-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div><span class="new">New · Dec 2026</span></div>
+        <h3>Annapurna Base Camp 3D Map</h3>
+        <p>Interactive 3D map of the Pokhara-to-Annapurna Base Camp trail — checkpoint altitudes and walking times, teahouse stays, shops, rest points and viewpoints, an elevation profile, and live navigation with heading-up GPS following, next-checkpoint distance, ETA and off-trail guidance.</p>
+        <div class="tags"><span class="tag">3D map</span><span class="tag">GPS navigation</span><span class="tag">JavaScript</span><span class="tag">Trekking</span></div>
+        <div class="links">
+          <a class="gh" href="https://ashub207.github.io/annapurna-base-camp-3d-map/" target="_blank" rel="noopener">Live demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="gh" href="https://github.com/ashub207/annapurna-base-camp-3d-map" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="web eng">
+        <div class="proj-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><span class="new">New · Dec 2026</span></div>
+        <h3>Fake Location Controller</h3>
+        <p>Location controller for iPhone and Android — pin your location anywhere in the world from a web page, applied to the phone over a computer-and-cable connection (pymobiledevice3 on iPhone, adb mock location on Android). Real GPS returns the moment you unplug.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">iOS / Android</span><span class="tag">GPS</span><span class="tag">Developer tool</span></div>
+        <div class="links">
+          <a class="gh" href="https://ashub207.github.io/fake-location-controller/" target="_blank" rel="noopener">Live demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="gh" href="https://github.com/ashub207/fake-location-controller" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="automation">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></div>
+        <h3>Power Apps Mobile Applications</h3>
+        <p>Delivered and tested 2+ custom mobile applications at Williams Lea and managed the live environments — front-end UI, backend Power Automate flows with API calls, and data integration across Dataverse, SharePoint and Data Service entities.</p>
+        <div class="tags"><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">Dataverse</span><span class="tag">SharePoint</span></div>
+      </article>
+
+      <article class="proj" data-cat="automation">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>Jira Service Management Automation</h3>
+        <p>End-to-end Jira service projects — including finance and Scrum — from setup to production: admin configuration, permissions, automated bulk ticket transitions, license monitoring, weekly reviews with leads and SMEs, and CAB-approved deployments after UAT.</p>
+        <div class="tags"><span class="tag">Jira Service Management</span><span class="tag">RPA</span><span class="tag">Workflow automation</span></div>
+      </article>
+
+      <article class="proj" data-cat="eng">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+        <h3>Solar Monitoring System (SMS)</h3>
+        <p>Designed and developed a system measuring voltage, current, temperature and light intensity in real time using ESP32/Arduino, with Java processing and validating sensor data to evaluate solar panel performance and surface efficiency losses and operational issues.</p>
+        <div class="tags"><span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">Java</span><span class="tag">SciLab</span><span class="tag">ESP32 / Arduino</span></div>
+      </article>
+
+      <article class="proj" data-cat="bi">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V10m5.3 11V10m5.4 11V10M20 21V10M2 10l10-6 10 6H2Z"/></svg></div>
+        <h3>Bank Analysis</h3>
+        <p>Customer segmentation with risk and loan insights for banking decisions. Oct 2024 – Jul 2025.</p>
+        <div class="tags"><span class="tag">Risk analysis</span><span class="tag">Segmentation</span></div>
+        <a class="gh" href="https://github.com/ashub207/Bank-Analysis" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+
+      <article class="proj" data-cat="cloud">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.7 1.4A4 4 0 0 0 7 19h10.5Z"/></svg></div>
+        <h3>Google Merchandise Sales Analysis 2024–25</h3>
+        <p>Sales analysis on Google Cloud using BigQuery for querying and Looker for exploration and reporting.</p>
+        <div class="tags"><span class="tag">BigQuery</span><span class="tag">Looker</span><span class="tag">Google Cloud</span></div>
+        <a class="gh" href="https://github.com/ashub207/GCP-Projects" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+
+      <article class="proj" data-cat="bi">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>HR Analytics / Employee Retention</h3>
+        <p>Power BI attrition analysis surfacing where employees leave and what drives retention.</p>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Attrition</span><span class="tag">HR analytics</span></div>
+        <a class="gh" href="https://github.com/ashub207/HR-Analytics-Employee-Retention" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+
+      <article class="proj" data-cat="crm">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3Z"/></svg></div>
+        <h3>Salesforce CRM Stakeholder Project</h3>
+        <p>CRM sales pipeline analytics giving stakeholders a clear view of pipeline health and conversion.</p>
+        <div class="tags"><span class="tag">Salesforce CRM</span><span class="tag">Sales pipeline</span></div>
+        <a class="gh" href="https://github.com/ashub207/SalesForce-CRM" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+
+      <article class="proj" data-cat="crm bi">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></div>
+        <h3>Olist E-commerce Analysis</h3>
+        <p>Cleaned large e-commerce datasets and explored sales trends and customer behaviour with MySQL and Power BI.</p>
+        <div class="tags"><span class="tag">MySQL</span><span class="tag">Power BI</span><span class="tag">EDA</span></div>
+        <a class="gh" href="https://github.com/ashub207/Olist-Ecommerce" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+
+      <article class="proj" data-cat="bi">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 9 8h6l3.5 9.5M9 8 7 5H5m10 3-2-4h-2"/></svg></div>
+        <h3>AdventureWorks Cycles</h3>
+        <p>Interactive Power BI and Tableau dashboards exploring cycle sales performance.</p>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Dashboards</span></div>
+        <a class="gh" href="https://github.com/ashub207/Adventure-Works-Cycles" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="sec-head"><span class="no">04</span><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill-group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>Power Platform</h3>
+        <div class="pills"><span class="pill">Power Apps</span><span class="pill">Power Automate</span><span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">Dataverse</span><span class="pill">SharePoint</span><span class="pill">Office 365</span></div>
+      </div>
+      <div class="skill-group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Atlassian Jira</h3>
+        <div class="pills"><span class="pill">Jira Service Management</span><span class="pill">Jira administration</span><span class="pill">Workflow automation</span><span class="pill">Permissions &amp; compliance</span><span class="pill">CAB &amp; UAT</span><span class="pill">License monitoring</span></div>
+      </div>
+      <div class="skill-group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>Automation &amp; Delivery</h3>
+        <div class="pills"><span class="pill">RPA</span><span class="pill">API integration</span><span class="pill">Process optimisation</span><span class="pill">Production deployment</span><span class="pill">Production support</span><span class="pill">Unit testing</span><span class="pill">Troubleshooting</span></div>
+      </div>
+      <div class="skill-group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>Data &amp; BI</h3>
+        <div class="pills"><span class="pill">SQL</span><span class="pill">MySQL</span><span class="pill">Tableau</span><span class="pill">Excel</span><span class="pill">ETL</span><span class="pill">Data Modeling</span><span class="pill">Data Cleaning</span></div>
+      </div>
+      <div class="skill-group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.7 1.4A4 4 0 0 0 7 19h10.5Z"/></svg>Cloud</h3>
+        <div class="pills"><span class="pill">Google BigQuery</span><span class="pill">Looker</span><span class="pill">LookML</span><span class="pill">Google Cloud Console</span><span class="pill">Dataflow</span></div>
+      </div>
+      <div class="skill-group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Programming &amp; CRM</h3>
+        <div class="pills"><span class="pill">HTML / CSS / JavaScript</span><span class="pill">Python</span><span class="pill">Java</span><span class="pill">MATLAB / Simulink</span><span class="pill">SciLab</span><span class="pill">ESP32 / Arduino</span><span class="pill">Machine Learning basics</span><span class="pill">Salesforce CRM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="reveal">
+    <div class="sec-head"><span class="no">05</span><h2>Certifications</h2>
+      <p><strong style="color:var(--ink)">63 certifications</strong> in total — the strongest of the set:</p></div>
+    <div class="certs">
+      <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><b>Google Cloud Data Analytics Certificate</b><span>Dec 2024 · Expires Dec 2027</span></div></div>
+      <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><b>BigQuery for Data Analysts</b><span>Google Cloud</span></div></div>
+      <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><b>Understanding LookML &amp; Advanced LookML</b><span>Google Cloud · Looker</span></div></div>
+      <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><b>Get Started with Looker</b><span>Google Cloud</span></div></div>
+      <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><b>SAP S/4HANA Embedded Analytics</b><span>SAP</span></div></div>
+      <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><b>SAP Analytics Cloud</b><span>SAP</span></div></div>
+      <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><b>Deloitte Australia Data Analytics Job Simulation</b><span>Forage</span></div></div>
+      <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><b>Tata Data Visualisation</b><span>Forage</span></div></div>
+      <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><b>Cisco IoT Foundation</b><span>Cisco</span></div></div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="sec-head"><span class="no">06</span><h2>Education &amp; publication</h2></div>
+    <div class="edu-grid">
+      <div class="card">
+        <ul class="edu">
+          <li><span class="y">2020 — 2024 · CGPA 6.79</span><b>B.Tech — Electrical &amp; Electronics Engineering</b><span>GMR Institute of Technology (GMRIT), Rajam, Srikakulam</span></li>
+          <li><span class="y">2018 — 2020 · 12th · CGPA 7.3</span><b>Sri Chaitanya Junior College</b><span>Srikakulam</span></li>
+          <li><span class="y">2017 — 2018 · 10th · CGPA 9.3</span><b>Ravindra Bharathi High School</b></li>
+        </ul>
+      </div>
+      <div class="card pub">
+        <span class="y">30 Mar 2024 · Published research</span>
+        <h3>“Design and Simulation of Battery Electric Vehicle using MATLAB Simulink”</h3>
+        <p>International Journal of Research Publication and Reviews</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal" aria-label="Contact">
+    <h2>Let's build something<br>less manual.</h2>
+    <p>I'm open to Power Automation Developer and Data Analyst roles in Hyderabad and other locations — on-site, hybrid or remote. The fastest way to reach me is email.</p>
+    <div class="hero-ctas">
+      <a class="btn primary" href="mailto:ashishb4721@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        ashishb4721@gmail.com</a>
+      <button class="btn" id="copyEmail" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="copyLabel">Copy email</span></button>
+      <a class="btn" href="https://www.linkedin.com/in/ashishb207/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/ashub207" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Ashish Baratam · Srikakulam, Andhra Pradesh, India</span>
+    <span>
+      <a href="https://www.linkedin.com/in/ashishb207/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/ashub207" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="mailto:ashishb4721@gmail.com">Email</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+// Project filter
+var chips = document.querySelectorAll('.chip');
+var projects = document.querySelectorAll('.proj');
+chips.forEach(function(chip){
+  chip.addEventListener('click', function(){
+    chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    chip.setAttribute('aria-pressed','true');
+    var f = chip.getAttribute('data-filter');
+    projects.forEach(function(p){
+      var cats = (p.getAttribute('data-cat') || '').split(' ');
+      p.classList.toggle('hide', f !== 'all' && cats.indexOf(f) === -1);
+    });
+  });
+});
+
+// Copy email
+var copyBtn = document.getElementById('copyEmail');
+var copyLabel = document.getElementById('copyLabel');
+copyBtn.addEventListener('click', function(){
+  var email = 'ashishb4721@gmail.com';
+  function done(){ copyLabel.textContent = 'Copied!'; setTimeout(function(){ copyLabel.textContent = 'Copy email'; }, 2000); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e) { copyLabel.textContent = email; }
+    document.body.removeChild(ta);
+  }
+});
+
+</script>
+</body>
+</html>
